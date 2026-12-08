@@ -1,0 +1,15 @@
+import os
+
+print("Parent PID:", os.getpid(), flush=True)
+pid = os.fork()
+if pid == 0:
+    print("Child PID:", os.getpid(), flush=True)
+    print("Child's parent PID:", os.getppid(), flush=True)
+    try:
+        os.execlp("echo", "echo", "Child now runs echo")
+    except OSError as error:
+        print("exec failed:", error, flush=True)
+        os._exit(1)
+
+child, status = os.waitpid(pid, 0)
+print("Child finished:", child, "exit code:", os.waitstatus_to_exitcode(status))
