@@ -13,3 +13,12 @@ if pid == 0:
 
 child, status = os.waitpid(pid, 0)
 print("Child finished:", child, "exit code:", os.waitstatus_to_exitcode(status))
+
+
+
+#########output###############
+Parent PID: 1019
+Child PID: 1066
+Child's parent PID: 1019
+Child now runs echo
+Child finished: 1066 exit code: 0
