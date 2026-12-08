@@ -1,0 +1,16 @@
+import os
+
+try:
+    s = os.open("source.txt", os.O_RDONLY)
+    d = os.open("copy.txt", os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+
+    data = os.read(s, 1024)
+    os.write(d, data)
+
+    os.close(s)
+    os.close(d)
+
+    print("File copied successfully")
+
+except OSError as e:
+    print("Error:", e)
